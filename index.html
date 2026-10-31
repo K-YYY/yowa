@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#141324" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="description" content="夜話（YOWA）は、選択肢で恋の結末が変わる無料BLノベルゲームサイト。インストール不要、スマホでもPCでも楽しめる読切ストーリー。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:site_name" content="夜話 YOWA" />
+  <meta property="og:title" content="夜話 YOWA｜無料BLノベルゲーム" />
+  <meta property="og:description" content="選んだ言葉が、恋の結末を変える。無料で遊べる読切BLノベルゲーム。" />
+  <meta property="og:url" content="https://k-yyy.github.io/yowa/" />
+  <meta property="og:image" content="https://k-yyy.github.io/yowa/assets/rain-cover.webp" />
+  <meta property="og:image:alt" content="雨の街でひとつの傘に入る二人の青年" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="夜話 YOWA｜無料BLノベルゲーム" />
+  <meta name="twitter:description" content="選んだ言葉が、恋の結末を変える。無料で遊べる読切BLノベルゲーム。" />
+  <meta name="twitter:image" content="https://k-yyy.github.io/yowa/assets/rain-cover.webp" />
+  <title>夜話 YOWA｜無料BLノベルゲーム</title>
+  <link rel="canonical" href="https://k-yyy.github.io/yowa/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/site.css">
+  
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <a class="skip-link" href="#works">作品一覧へ移動</a>
+    <div class="shell header-inner">
+      <a href="#top" class="brand" aria-label="夜話 ホームへ">
+        <span class="brand-symbol" aria-hidden="true">✧</span>
+        <span class="brand-type"><strong>夜話</strong><small>YOWA STORIES</small></span>
+      </a>
+      <nav class="main-nav" aria-label="メインメニュー">
+        <a href="#works">作品を探す</a>
+        <a href="#shelf">マイ本棚</a>
+        <a href="#guide">遊び方</a>
+      </nav>
+      <a class="header-shelf" href="#shelf" aria-label="マイ本棚へ"><span aria-hidden="true">♡</span><span>本棚</span><span id="headerFavoriteCount" class="tiny-count">0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> FREE BL VISUAL NOVELS <span class="eyebrow-sparkle">✦</span></div>
+        <h1 id="heroTitle">選んだ言葉が、<br /><em>恋の結末</em>を変える。</h1>
+        <p class="hero-desc">ひと晩の物語に、ゆっくり迷い込む。<br />胸に残る余韻も、言えなかった一言も。<br />この夜の物語は、あなたの選択から始まる。</p>
+        <div class="hero-cta">
+          <a class="button button-primary" href="#works">物語を選ぶ <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#guide">はじめての方へ <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-facts"><span><b>03</b> 作品公開中</span><i></i><span><b>11</b> エンディング</span><i></i><span><b>¥0</b> すべて無料</span></div>
+      </div>
+      <div class="hero-art" aria-label="雨宿りの約束のキービジュアル">
+        <div class="floating-star star-one" aria-hidden="true">✧</div>
+        <div class="floating-star star-two" aria-hidden="true">✦</div>
+        <div class="hero-back-card" aria-hidden="true"></div>
+        <div class="hero-cover">
+          <canvas id="heroRain" class="rain-canvas" aria-hidden="true"></canvas>
+          <img src="assets/rain-cover.webp" alt="雨の街でひとつの傘に入る二人の青年" />
+          <span class="cover-toplabel">YOWA ORIGINAL · 01</span>
+          <div class="hero-cover-text"><small>CHAPTER ONE</small><strong>雨宿りの約束</strong><span>雨が止むまで、もう少し。</span></div>
+        </div>
+        <div class="hero-note"><span class="note-shape">♥</span><span>その一言で、<br /><strong>未来が変わる。</strong></span></div>
+      </div>
+    </section>
+
+    <section class="strip" aria-label="サイトの特徴"><div class="shell strip-inner"><span>✦ NO INSTALLATION</span><span>✦ YOUR CHOICE, YOUR STORY</span><span>✦ PLAY ANYTIME</span><span>✦ ALL CHARACTERS ARE ADULTS</span></div></section>
+
+    <section id="works" class="works section shell" aria-labelledby="worksHeading">
+      <div class="section-heading">
+        <div><p class="section-kicker">THE STORIES</p><h2 id="worksHeading">今夜、どの恋を読む？</h2><p class="section-subtitle">選択で物語が変わる恋愛ノベルを3本収録。十一の結末を探そう。</p></div>
+        <span class="section-count">01 — 03 / COLLECTION</span>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-pills" role="group" aria-label="作品ジャンルで絞り込む">
+          <button class="pill is-active" type="button" data-filter="all" aria-pressed="true">すべての作品</button>
+          <button class="pill" type="button" data-filter="gentle" aria-pressed="false">やさしい恋</button>
+          <button class="pill" type="button" data-filter="slow" aria-pressed="false">じれったい恋</button>
+          <button class="pill" type="button" data-filter="dramatic" aria-pressed="false">切ない恋</button>
+        </div>
+        <label class="searchbox"><span aria-hidden="true">⌕</span><span class="sr-only">作品検索</span><input id="searchInput" type="search" placeholder="タイトル・タグで検索" autocomplete="off" /></label>
+      </div>
+      <div id="storyGrid" class="story-grid" aria-live="polite"><article class="story-card"><div class="story-cover"><img alt="雨宿りの約束の表紙イラスト" src="assets/rain-cover.webp"/><span class="cover-index">STORY 01</span></div><div class="card-body"><div class="card-meta"><span>分岐20イベント・6幕</span><i></i><span>全5エンド</span><i></i><span>全年齢</span></div><h3>雨宿りの約束</h3><p class="card-desc">雨の夜、かつての恋人と再会する。選び取った言葉が、ふたりの未来を変えていく。</p><div class="card-tags"><span class="tag">#再会</span><span class="tag">#元恋人</span><span class="tag">#選択で運命が変わる</span></div><div class="card-footer"><span class="card-free">✧ FREE</span><a class="card-play" href="lite/index.html">ゲームの開き方を見る →</a></div></div></article><article class="story-card"><div class="story-cover"><img alt="午前二時の周波数の表紙イラスト" src="assets/radio-cover.webp"/><span class="cover-index">STORY 02</span></div><div class="card-body"><div class="card-meta"><span>約20分</span><i></i><span>全3エンド</span><i></i><span>全年齢</span></div><h3>午前二時の周波数</h3><p class="card-desc">三年間続いた深夜ラジオが、今夜で最終回。相棒にだけ言えなかった本音がある。</p><div class="card-tags"><span class="tag">#ラジオ</span><span class="tag">#仕事仲間</span><span class="tag">#片想い</span></div><div class="card-footer"><span class="card-free">✧ FREE</span><a class="card-play" href="lite/index.html">ゲームの開き方を見る →</a></div></div></article><article class="story-card"><div class="story-cover"><img alt="余白にきみを描くの表紙イラスト" src="assets/atelier-cover.webp"/><span class="cover-index">STORY 03</span></div><div class="card-body"><div class="card-meta"><span>約20分</span><i></i><span>全3エンド</span><i></i><span>全年齢</span></div><h3>余白にきみを描く</h3><p class="card-desc">個展まであと三日。描けない画家と、隣で見守る写真家。最後の余白に描くものは。</p><div class="card-tags"><span class="tag">#クリエイター</span><span class="tag">#ケンカップル</span><span class="tag">#同居</span></div><div class="card-footer"><span class="card-free">✧ FREE</span><a class="card-play" href="lite/index.html">ゲームの開き方を見る →</a></div></div></article></div>
+<div class="preview-warning" id="previewHelp" role="status"><strong>作品を表示した</strong>プレビュー上ではJavaScriptを制限する場合があるため、作品を開始できないことがある。通常のSafari・Chromeから公開URLを開くとプレイできる。<a href="lite/index.html" class="light-read-link">JavaScript不要の簡易版で読む →</a></div>
+      <p id="noResults" class="empty-state" hidden>条件に合う作品が見つからなかった。検索条件を変えてみてくれ。</p>
+    </section>
+
+    <section class="quote-banner shell" aria-label="サイトのコンセプト"><div class="quote-ornament" aria-hidden="true">“</div><p>恋は、正解を選ぶゲームじゃない。<br /><strong>自分だけの物語を見つけるゲームだ。</strong></p><span>WELCOME TO YOWA</span></section>
+
+    <section id="shelf" class="shelf section shell" aria-labelledby="shelfHeading">
+      <div class="section-heading"><div><p class="section-kicker">MY BOOKSHELF</p><h2 id="shelfHeading">あなただけの本棚</h2><p class="section-subtitle">気になる作品も、見つけた結末も。この端末に記録される。</p></div><span class="section-count">SAVED LOCALLY</span></div>
+      <div class="shelf-stats">
+        <div class="stat-tile"><strong id="statFavorites">0</strong><span>お気に入り</span></div>
+        <div class="stat-tile"><strong id="statCompleted">0<span>/11</span></strong><span>発見したエンディング</span></div>
+        <div class="stat-tile"><strong id="statPlaying">0</strong><span>プレイ途中の作品</span></div>
+      </div>
+      <div class="shelf-panels">
+        <div class="shelf-panel"><div class="panel-title"><h3>♡ お気に入り</h3><small>FAVORITES</small></div><div id="favoriteList" class="mini-list"></div></div>
+        <div class="shelf-panel"><div class="panel-title"><h3>↗ 続きから遊ぶ</h3><small>IN PROGRESS</small></div><div id="continueList" class="mini-list"></div></div>
+      </div>
+      <div class="ending-progress"><div class="progress-head"><span>エンディングコレクション</span><span id="endingCounter">0 / 11</span></div><div class="progress-track"><span id="globalProgress"></span></div><div id="endingBadges" class="ending-badges" aria-label="取得したエンディング"></div></div>
+    </section>
+
+    <section id="guide" class="guide section shell" aria-labelledby="guideHeading">
+      <div class="section-heading"><div><p class="section-kicker">HOW TO PLAY</p><h2 id="guideHeading">遊び方は、とても簡単。</h2><p class="section-subtitle">アプリのダウンロードも、会員登録も必要ない。</p></div></div>
+      <div class="guide-grid"><article class="guide-step"><span>01</span><div class="guide-icon" aria-hidden="true">▣</div><h3>物語を選ぶ</h3><p>選択で展開が変わる恋愛ノベル。スマートフォンにも対応。</p></article><article class="guide-step"><span>02</span><div class="guide-icon" aria-hidden="true">♧</div><h3>言葉を選ぶ</h3><p>ストーリー中の選択肢を選ぼう。君の答えが二人の距離を変えていく。</p></article><article class="guide-step"><span>03</span><div class="guide-icon" aria-hidden="true">♡</div><h3>結末を集める</h3><p>作品ごとに複数のエンディング。何度でも遊んで、すべて見つけよう。</p></article></div>
+      <div class="guide-note"><span aria-hidden="true">✧</span><p>途中経過とエンディングは使用中のブラウザに自動保存される。ログインや外部送信は行わない。ブラウザの保存データを消すと記録も消える。</p><button id="openSettings" class="inline-action" type="button">表示設定を変更 →</button></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner"><div><a href="#top" class="footer-brand">✧ 夜話 <small>YOWA</small></a><p>眠れない夜に、小さな恋の物語を。</p></div><div class="footer-info"><p>オリジナルBLノベルゲームサイト</p><p>登場人物はすべて18歳以上。掲載作品はすべて全年齢向け。</p><p>決済・会員登録・外部送信機能は実装していない。</p><p class="footer-links"><a href="about.html">運営情報・プライバシー・利用上の注意</a></p><small>© 2026 ShiAn/DarkTriad</small></div></div></footer>
+
+  <section id="reader" class="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+    <div class="reader-backdrop" aria-hidden="true"></div>
+    <div class="reader-shell">
+      <header class="reader-header"><button id="closeReader" class="reader-back" type="button" aria-label="保存して作品一覧に戻る">← <span>作品一覧に戻る</span></button><div class="reader-header-title"><small>NOW READING</small><strong id="readerTitle">作品タイトル</strong></div><button id="restartReader" class="reader-reset" type="button">↺ はじめから</button></header><div id="musicToolbar" class="music-toolbar" hidden aria-label="雨宿りの約束のBGMコントロール"><div class="music-name"><span aria-hidden="true">♫</span><span><small id="bgmStatus" role="status" aria-live="polite">BGM — 停止中</small></span></div><div class="music-controls"><button id="toggleBgm" type="button" class="music-toggle" aria-pressed="false" aria-label="BGMを再生する">▶ BGMを再生</button><label class="music-volume" for="bgmVolume"><span>音量</span><input id="bgmVolume" type="range" min="0" max="100" step="5" value="50" aria-label="BGMの音量"><output id="bgmVolumeValue" for="bgmVolume">50%</output></label></div><details class="music-help"><summary>音が出ない場合</summary><div class="music-help-body"><p>まず下の標準プレーヤーの ▶ を押す。端末の音量・消音設定も確認してほしい。</p><audio id="gameBgm" controls preload="none" loop playsinline aria-label="BGMの再生"></audio><p id="bgmErrorHelp" role="alert"></p></div></details></div>
+      <div class="reader-main"><div class="reader-illustration" id="readerIllustration" data-atmosphere="rain"><img id="readerImage" src="assets/rain-cover.webp" alt="" /><div class="atmosphere-glow" aria-hidden="true"></div><canvas id="readerWeather" class="rain-canvas" aria-hidden="true"></canvas><div class="reader-art-label"><span>YOWA STORIES</span><b id="readerArtworkTitle"></b></div></div><div class="reader-story"><div class="reader-topline"><span id="readerChapter">CHAPTER 01</span><span id="readerProgressText">1 / 4</span></div><div class="reader-progress"><span id="readerProgressBar"></span></div><div id="storyContent" class="story-content" aria-live="polite"><div id="narrativeView" class="narrative-view" tabindex="0" role="button" aria-label="本文を読み進める"><div class="reader-speaker" id="speakerName">語り</div><p id="narrativeText" class="narrative-text"></p><div class="reader-prompt" id="readerPrompt">タップで続きを読む <span>⌄</span></div></div><div id="choiceView" class="choice-view" hidden><p class="choice-caption">YOUR CHOICE · どう答える？</p><h3 id="choiceQuestion"></h3><div id="choiceButtons" class="choice-buttons"></div></div><div id="endingView" class="ending-view" hidden><div class="ending-stamp">STORY COMPLETE</div><div id="endingSymbol" class="ending-symbol">✧</div><p class="ending-rank" id="endingRank"></p><h3 id="endingTitle"></h3><p id="endingDescription"></p><div class="ending-actions"><button id="retryStory" class="button button-primary" type="button">別の結末を探す ↺</button><button id="leaveEnding" class="button button-outline" type="button">作品一覧へ →</button></div></div></div><div class="reader-bottom"><span id="readerStatus">途中で閉じても自動保存</span><div class="reader-controls"><button id="toggleEffects" type="button" class="sound-button" aria-pressed="true" aria-label="背景演出の切り替え">✧ 演出 ON</button><button id="toggleSound" type="button" class="sound-button" aria-pressed="false">♪ 効果音 OFF</button></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="settingsDialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading" hidden><div class="modal-overlay"></div><div class="modal-panel"><button class="modal-close" id="closeSettings" type="button" aria-label="設定を閉じる">×</button><p class="section-kicker">PREFERENCES</p><h2 id="settingsHeading">表示設定</h2><p>端末のブラウザ内に設定を保存する。</p><div class="setting-row"><div><strong>文字サイズ</strong><small>物語本文の文字の大きさ</small></div><div class="setting-options" role="group" aria-label="文字サイズ"><button type="button" data-font="normal">標準</button><button type="button" data-font="large">大きめ</button></div></div><div class="setting-row"><div><strong>文字送り</strong><small>1文字ずつ表示する</small></div><label class="switch"><input type="checkbox" id="settingsTypewriter" checked /><span></span><em class="sr-only">文字送りを有効にする</em></label></div><div class="setting-row"><div><strong>文字送り速度</strong><small>標準は1文字40ミリ秒</small></div><div class="setting-options" role="group" aria-label="文字送り速度"><button type="button" data-speed="slow">遅い</button><button type="button" data-speed="normal">普通</button><button type="button" data-speed="fast">速い</button></div></div><div class="setting-row"><div><strong>背景演出</strong><small>雨・光・緩やかなズーム</small></div><label class="switch"><input type="checkbox" id="settingsEffects" checked /><span></span><em class="sr-only">背景演出を有効にする</em></label></div><div class="setting-row"><div><strong>動きを抑える</strong><small>アニメーションや動きを減らす</small></div><label class="switch"><input type="checkbox" id="reducedMotion" /><span></span><em class="sr-only">アニメーションを減らす</em></label></div><div class="setting-row"><div><strong>効果音</strong><small>操作時の短い音を鳴らす</small></div><label class="switch"><input type="checkbox" id="settingsSound" /><span></span><em class="sr-only">効果音をオンにする</em></label></div><div class="setting-row"><div><strong>BGM（雨宿りの約束）</strong><small>ゲーム開始後にだけ楽曲を読み込む</small></div><label class="switch"><input type="checkbox" id="settingsBgm" checked /><span></span><em class="sr-only">BGMをオンにする</em></label></div><button id="saveSettings" type="button" class="button button-primary modal-done">設定を保存する</button></div></section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/game.js" defer></script></body>
+</html>

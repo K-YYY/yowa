@@ -1,0 +1,4 @@
+Contact: mailto:shaintales@gmail.com
+Expires: 2027-10-31T00:00:00.000Z
+Preferred-Languages: ja, en
+Canonical: https://k-yyy.github.io/yowa/.well-known/security.txt
