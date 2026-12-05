@@ -1611,6 +1611,12 @@ function applySceneFx(fx){
  const ill=$('#readerIllustration');
  if(ill){if(fx&&fx.light)ill.dataset.fxLight=fx.light;else delete ill.dataset.fxLight;}
 }
+// Per-chapter illustrations for the rain story (iro/scene-fx v2). Chapter 1
+// reuses the cover art; endings use ENDING_IMG except 'farewell'.
+const CHAPTER_IMG={1:'assets/rain-cover.webp',2:'assets/scene-rain-ch2.webp',3:'assets/scene-rain-ch3.webp',4:'assets/scene-rain-ch4.webp',5:'assets/scene-rain-ch5.webp',6:'assets/scene-rain-ch6.webp'};
+const ENDING_IMG='assets/scene-rain-ending.webp';
+function setReaderImage(src){const img=$('#readerImage');if(img&&src&&img.getAttribute('src')!==src)img.src=src;}
+function preloadRainImages(){for(const src of[...Object.values(CHAPTER_IMG),ENDING_IMG]){const i=new Image();i.src=src;}}
 
 // Rain-story long-branch metadata. Legacy chapter content remains for reference only.
 STORIES[0].length='分岐20イベント・6幕';
@@ -1656,6 +1662,7 @@ function renderRainReader(){
  stopTyping();
  const scene=BRANCH20.scenes[active.branch.node],lines=rainLines(scene);
  applySceneFx(SCENE_FX[scene.id]);
+ setReaderImage(CHAPTER_IMG[scene.chapter]);
  const chapterCount=6;
  const percent=Math.min(99,Math.round((scene.chapter-1+Math.min(1,active.line/(lines.length+1)))/chapterCount*100)+3);
  $('#readerChapter').textContent=`第${scene.chapter}幕 · ${scene.title}`;
@@ -1691,6 +1698,7 @@ function finishRainStory(){
  stopTyping();
  const tier=active.branch.ending,ending=findStory('rain').endings[tier];
  applySceneFx(ENDING_FX[tier]);
+ if(tier!=='farewell')setReaderImage(ENDING_IMG);
  store.endings.rain??=[];
  const newEnding=!store.endings.rain.includes(tier);
  if(newEnding)store.endings.rain.push(tier);
@@ -1946,6 +1954,7 @@ function openStory(id,{fresh=false}={}){
  }
  $('#readerTitle').textContent=story.title;$('#readerArtworkTitle').textContent=story.title;
  $('#readerImage').src=story.image;$('#readerImage').alt=story.title+'のキービジュアル';
+ if(id==='rain')preloadRainImages();
  $('#readerIllustration').dataset.atmosphere=story.id;
   $('#reader').hidden=false;setModalIsolation();
  saveActive();renderReader();updateWeather();$('#narrativeView').focus();
