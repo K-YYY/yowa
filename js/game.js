@@ -1768,20 +1768,21 @@ const motionDisabled=()=>!!store.settings.reduced||reduceFromSystem();
 const findStory=(id)=>STORIES.find(s=>s.id===id);
 const escapeHtml=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// BGM is exclusive to 'rain'. The src is set only after starting that story.
+// BGM is per-story (STORY_BGM). The src is set only after starting that story.
 // Calling play() synchronously in the player's click handler works on mobile Safari.
+const STORY_BGM={rain:'assets/morning-light.mp3',voice:'assets/bgm-voice.mp3'};
 const bgmSource='file';
 let bgmBlobUrl=null;
 const embeddedBgm='';
 function resolveBgmSource(){
- if(bgmSource==='file')return 'assets/morning-light.mp3';
+ if(bgmSource==='file')return STORY_BGM[active?.id]||'assets/morning-light.mp3';
  if(!bgmBlobUrl){const raw=atob(embeddedBgm),buf=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);bgmBlobUrl=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));}
  return bgmBlobUrl;
 }
 let bgmLastError='';
 let bgmNeedsGesture=false;
 function bgmAudio(){return $('#gameBgm');}
-function bgmAvailable(){return !!active && active.id==='rain' && !$('#reader').hidden;}
+function bgmAvailable(){return !!active && !!STORY_BGM[active.id] && !$('#reader').hidden;}
 function refreshBgmUI(){
   const control=$('#musicToolbar');if(!control)return;
   const available=bgmAvailable();control.hidden=!available;
@@ -1812,7 +1813,8 @@ function playBgm(){
   if(!bgmAvailable()||store.settings.bgm===false)return;
   const audio=bgmAudio();
   bgmLastError='';
-  if(!audio.getAttribute('src'))audio.src=resolveBgmSource();
+  const src=resolveBgmSource();
+  if(audio.getAttribute('src')!==src)audio.src=src;
   syncBgmVolume();
   // play() must happen during a direct user gesture for Safari/iOS.
   try{
@@ -1832,7 +1834,9 @@ function setBgmEnabled(enabled){
   applySettings();
 }
 function applyBgmForStory(id){
-  if(id!=='rain'){pauseBgm(true);refreshBgmUI();return;}
+  const src=STORY_BGM[id],audio=bgmAudio();
+  if(!src){pauseBgm(true);refreshBgmUI();return;}
+  if(audio.getAttribute('src')!==src){audio.src=src;try{audio.currentTime=0;}catch(_){}}
   // This is invoked on the Play button's event call stack, not asynchronously.
   if(store.settings.bgm!==false)playBgm();else refreshBgmUI();
 }
