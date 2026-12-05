@@ -1618,6 +1618,19 @@ const ENDING_IMG='assets/scene-rain-ending.webp';
 const ENDING_HUG_IMG='assets/scene-rain-ending-hug.webp';
 function setReaderImage(src){const img=$('#readerImage');if(img&&src&&img.getAttribute('src')!==src)img.src=src;}
 function preloadRainImages(){for(const src of[...Object.values(CHAPTER_IMG),ENDING_IMG,ENDING_HUG_IMG]){const i=new Image();i.src=src;}}
+// Per-scene visuals for the linear stories (iro/scene-fx v3). Images switch
+// every two scenes; light follows each scene's mood. Endings share one image
+// with a per-tier light.
+const STORY_VISUALS={
+ voice:{images:['assets/scene-voice-1.webp','assets/scene-voice-1.webp','assets/scene-voice-2.webp','assets/scene-voice-2.webp','assets/scene-voice-3.webp','assets/scene-voice-3.webp','assets/scene-voice-4.webp','assets/scene-voice-4.webp'],
+  lights:['dim','night','dim','soft','night','dim','soft','dawn'],
+  endingImage:'assets/scene-voice-ending.webp',endingLights:{true:'dawn',warm:'warm',open:'soft'}},
+ atelier:{images:['assets/scene-atelier-1.webp','assets/scene-atelier-1.webp','assets/scene-atelier-2.webp','assets/scene-atelier-2.webp','assets/scene-atelier-3.webp','assets/scene-atelier-3.webp','assets/scene-atelier-4.webp','assets/scene-atelier-4.webp'],
+  lights:['soft','warm','soft','dim','night','warm','dim','dawn'],
+  endingImage:'assets/scene-atelier-ending.webp',endingLights:{true:'dawn',warm:'warm',open:'soft'}}
+};
+function applyStoryVisuals(){const vis=STORY_VISUALS[active.id];if(!vis){applySceneFx(null);return;}applySceneFx({light:vis.lights[active.scene]});setReaderImage(vis.images[active.scene]);}
+function preloadStoryImages(id){const vis=STORY_VISUALS[id];if(vis)for(const src of[...vis.images,vis.endingImage]){const i=new Image();i.src=src;}}
 
 // Rain-story long-branch metadata. Legacy chapter content remains for reference only.
 STORIES[0].length='分岐20イベント・6幕';
@@ -1956,7 +1969,7 @@ function openStory(id,{fresh=false}={}){
  }
  $('#readerTitle').textContent=story.title;$('#readerArtworkTitle').textContent=story.title;
  $('#readerImage').src=story.image;$('#readerImage').alt=story.title+'のキービジュアル';
- if(id==='rain')preloadRainImages();
+ if(id==='rain')preloadRainImages();else preloadStoryImages(id);
  $('#readerIllustration').dataset.atmosphere=story.id;
   $('#reader').hidden=false;setModalIsolation();
  saveActive();renderReader();updateWeather();$('#narrativeView').focus();
@@ -1968,7 +1981,7 @@ function renderReader(){
   stopTyping();
   const story=findStory(active.id),scene=story.scenes[active.scene];
   if(!scene){finishStory();return;}
-  applySceneFx(null);
+  applyStoryVisuals();
   $('#readerChapter').textContent=`${scene.chapter} · ${String(active.scene+1).padStart(2,'0')}`;
   const totalPages=story.scenes.reduce((sum,s)=>sum+s.lines.length+(s.choices?.length?1:0),0);
   const pagesRead=story.scenes.slice(0,active.scene).reduce((sum,s)=>sum+s.lines.length+(s.choices?.length?1:0),0)+Math.min(active.line,scene.lines.length);
@@ -2031,6 +2044,8 @@ function finishStory(){
   $('#endingSymbol').textContent=ending.symbol;$('#endingRank').textContent=ending.rank;
   $('#endingTitle').textContent=ending.name;$('#endingDescription').textContent=ending.text;
   $('#readerStatus').textContent=newlyUnlocked?'新しいエンディングを発見！':'既に見つけたエンディング';
+  const vis=STORY_VISUALS[active.id];
+  if(vis){applySceneFx({light:vis.endingLights[tier]});setReaderImage(vis.endingImage);}
   renderAll();if(newlyUnlocked)notify('✧ 新しいエンディングを本棚に記録した');
 }
 function closeStory(){if(!$('#reader').hidden){pauseBgm(true);stopTyping();saveActive();$('#reader').hidden=true;active=null;setModalIsolation();updateWeather();renderAll();if(lastFocus?.isConnected)lastFocus.focus();}}
