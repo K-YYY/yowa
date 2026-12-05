@@ -423,7 +423,7 @@ button, a { touch-action:manipulation; }
    its portrait shape, light-novel style, with the text flowing below it,
    instead of the thin banner crop. */
 @media(max-width:570px){
-  .reader-illustration{height:auto;min-height:0;aspect-ratio:3/4;max-height:62dvh}
+  .reader-illustration{height:50dvh;min-height:0;aspect-ratio:auto;max-height:none}
   .reader-illustration>img{object-position:center 38%}
   .reader-art-label{bottom:20px}
 }
