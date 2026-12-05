@@ -1615,8 +1615,9 @@ function applySceneFx(fx){
 // reuses the cover art; endings use ENDING_IMG except 'farewell'.
 const CHAPTER_IMG={1:'assets/rain-cover.webp',2:'assets/scene-rain-ch2.webp',3:'assets/scene-rain-ch3.webp',4:'assets/scene-rain-ch4.webp',5:'assets/scene-rain-ch5.webp',6:'assets/scene-rain-ch6.webp'};
 const ENDING_IMG='assets/scene-rain-ending.webp';
+const ENDING_HUG_IMG='assets/scene-rain-ending-hug.webp';
 function setReaderImage(src){const img=$('#readerImage');if(img&&src&&img.getAttribute('src')!==src)img.src=src;}
-function preloadRainImages(){for(const src of[...Object.values(CHAPTER_IMG),ENDING_IMG]){const i=new Image();i.src=src;}}
+function preloadRainImages(){for(const src of[...Object.values(CHAPTER_IMG),ENDING_IMG,ENDING_HUG_IMG]){const i=new Image();i.src=src;}}
 
 // Rain-story long-branch metadata. Legacy chapter content remains for reference only.
 STORIES[0].length='分岐20イベント・6幕';
@@ -1698,7 +1699,8 @@ function finishRainStory(){
  stopTyping();
  const tier=active.branch.ending,ending=findStory('rain').endings[tier];
  applySceneFx(ENDING_FX[tier]);
- if(tier!=='farewell')setReaderImage(ENDING_IMG);
+ if(tier==='reunion')setReaderImage(ENDING_HUG_IMG);
+ else if(tier!=='farewell')setReaderImage(ENDING_IMG);
  store.endings.rain??=[];
  const newEnding=!store.endings.rain.includes(tier);
  if(newEnding)store.endings.rain.push(tier);
