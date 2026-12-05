@@ -419,4 +419,13 @@ button, a { touch-action:manipulation; }
 .policy-updated{color:#8f8498;font-size:12px;margin:30px 0}.policy-back{display:inline-flex}
 @media(max-width:570px){.policy-page{padding-block:45px}.policy-section{padding:32px 0}.policy-list>div{grid-template-columns:1fr;gap:5px}}
 
+/* Mobile reader (Plan A, iro/scene-fx): show the scene illustration large in
+   its portrait shape, light-novel style, with the text flowing below it,
+   instead of the thin banner crop. */
+@media(max-width:570px){
+  .reader-illustration{height:auto;min-height:0;aspect-ratio:3/4;max-height:62dvh}
+  .reader-illustration>img{object-position:center 38%}
+  .reader-art-label{bottom:20px}
+}
+
 
