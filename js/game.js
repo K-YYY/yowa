@@ -1622,15 +1622,15 @@ function preloadRainImages(){for(const src of[...Object.values(CHAPTER_IMG),ENDI
 // every two scenes; light follows each scene's mood. Endings share one image
 // with a per-tier light.
 const STORY_VISUALS={
- voice:{images:['assets/scene-voice-1.webp','assets/scene-voice-1.webp','assets/scene-voice-2.webp','assets/scene-voice-2.webp','assets/scene-voice-3.webp','assets/scene-voice-3.webp','assets/scene-voice-4.webp','assets/scene-voice-4.webp'],
+ voice:{images:['assets/scene-voice-1.webp','assets/scene-voice-1.webp','assets/scene-voice-2.webp','assets/scene-voice-2.webp','assets/scene-voice-3.webp','assets/scene-voice-3.webp','assets/scene-voice-5.webp','assets/scene-voice-4.webp'],
   lights:['dim','night','dim','soft','night','dim','soft','dawn'],
-  endingImage:'assets/scene-voice-ending.webp',endingLights:{true:'dawn',warm:'warm',open:'soft'}},
+  endingImage:'assets/scene-voice-ending.webp',endingImages:{true:'assets/scene-voice-ending-kiss.webp'},endingLights:{true:'dawn',warm:'warm',open:'soft'}},
  atelier:{images:['assets/scene-atelier-1.webp','assets/scene-atelier-1.webp','assets/scene-atelier-2.webp','assets/scene-atelier-2.webp','assets/scene-atelier-3.webp','assets/scene-atelier-3.webp','assets/scene-atelier-4.webp','assets/scene-atelier-4.webp'],
   lights:['soft','warm','soft','dim','night','warm','dim','dawn'],
   endingImage:'assets/scene-atelier-ending.webp',endingLights:{true:'dawn',warm:'warm',open:'soft'}}
 };
 function applyStoryVisuals(){const vis=STORY_VISUALS[active.id];if(!vis){applySceneFx(null);return;}applySceneFx({light:vis.lights[active.scene]});setReaderImage(vis.images[active.scene]);}
-function preloadStoryImages(id){const vis=STORY_VISUALS[id];if(vis)for(const src of[...vis.images,vis.endingImage]){const i=new Image();i.src=src;}}
+function preloadStoryImages(id){const vis=STORY_VISUALS[id];if(vis)for(const src of[...vis.images,vis.endingImage,...Object.values(vis.endingImages||{})]){const i=new Image();i.src=src;}}
 
 // Rain-story long-branch metadata. Legacy chapter content remains for reference only.
 STORIES[0].length='分岐20イベント・6幕';
@@ -2049,7 +2049,7 @@ function finishStory(){
   $('#endingTitle').textContent=ending.name;$('#endingDescription').textContent=ending.text;
   $('#readerStatus').textContent=newlyUnlocked?'新しいエンディングを発見！':'既に見つけたエンディング';
   const vis=STORY_VISUALS[active.id];
-  if(vis){applySceneFx({light:vis.endingLights[tier]});setReaderImage(vis.endingImage);}
+  if(vis){applySceneFx({light:vis.endingLights[tier]});setReaderImage(vis.endingImages?.[tier]||vis.endingImage);}
   renderAll();if(newlyUnlocked)notify('✧ 新しいエンディングを本棚に記録した');
 }
 function closeStory(){if(!$('#reader').hidden){pauseBgm(true);stopTyping();saveActive();$('#reader').hidden=true;active=null;setModalIsolation();updateWeather();renderAll();if(lastFocus?.isConnected)lastFocus.focus();}}
